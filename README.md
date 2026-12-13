@@ -31,13 +31,13 @@ build.mjs              bundles with esbuild, writes the `// @` manifest lines, r
 .github/workflows/     CI: check, build, publish the `plugins` release with external.json
 ```
 
-To add a plugin, copy `plugins/hello-rusty` to `plugins/<your-name>` (letters, digits, `-` and `_`) and edit both files. `.tsx` entries work too, with JSX compiled to `phoenix.ui.h` for [React-style pages](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/pages.md#react-style-pages).
+To add a plugin, copy `plugins/hello-rusty` to `plugins/<your-name>` (letters, digits, `-` and `_`) and edit both files. `.tsx` entries work too (also type-checked), with JSX compiled to `phoenix.ui.h` for [React-style pages](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/pages.md#react-style-pages).
 
-## Fast reload on Android
+## The edit loop
 
-1. **Settings > Rusty > Developer Mode** on (it opens a debug shell on the phone's `127.0.0.1:4242`; turn it off when you're done).
-2. `adb forward tcp:4242 tcp:4242`
-3. `npm run reload hello-rusty` after each change, and `npm run logs` for the console.
+1. `npm run check` and `npm run build <name>`.
+2. Install `dist/<name>.js` again with **Advanced > Install from file**: it replaces the installed copy.
+3. Read **Settings > Rusty > Console**. Its prompt runs JavaScript with every permission, to try a call before you put it in the plugin (`Object.keys(phoenix.gateway)`, `phoenix.platform`).
 
 ## Publish
 
@@ -51,7 +51,7 @@ Raise `version` in `manifest.ts` with every release: Rusty compares versions to 
 - [Getting started](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/getting-started.md)
 - [API reference](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/api-reference.md)
 - [Manifest and permissions](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/manifest.md)
-- [Porting from Valenced](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/porting-with-ai.md) and [Step by step for AI models](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/ai-step-by-step.md)
+- [Porting from Valenced](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/porting-with-ai.md), the [Valenced migration reference](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/valenced-migration.md) (every `@valenced/*` module, Design component, Flux event and store, with worked ports) and [Step by step for AI models](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/ai-step-by-step.md)
 
 ## Rules
 

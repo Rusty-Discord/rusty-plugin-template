@@ -5,10 +5,19 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "noEmit": true,
-    "lib": ["ES2023"],
+    "lib": [
+      "ES2023"
+    ],
     "types": [],
     "moduleDetection": "force",
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "jsx": "react",
+    "jsxFactory": "phoenix.ui.h",
+    "jsxFragmentFactory": "phoenix.ui.Fragment"
   },
-  "include": ["plugins/*/src", "plugins/*/manifest.ts", "types/*.d.ts"]
+  "include": [
+    "plugins/*/src/**/*",
+    "plugins/*/manifest.ts",
+    "types/*.d.ts"
+  ]
 }

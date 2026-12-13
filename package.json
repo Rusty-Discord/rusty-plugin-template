@@ -4,12 +4,12 @@
   "private": true,
   "description": "Template for Rusty script plugins",
   "type": "module",
-  "engines": { "node": ">=20.11" },
+  "engines": {
+    "node": ">=20.11"
+  },
   "scripts": {
     "build": "node build.mjs",
-    "check": "tsc -p .",
-    "reload": "node build.mjs --reload",
-    "logs": "node build.mjs --logs"
+    "check": "tsc -p ."
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

@@ -3,21 +3,17 @@
 // listing every built plugin with its SHA-256 in Rusty's repository format.
 //
 // usage: node build.mjs [name...]           build all plugins, or the named ones
-//        node build.mjs --reload <name>     build one and hot-reload it through Rusty's debug shell
-//                                           (Developer Mode on, then `adb forward tcp:4242 tcp:4242`)
-//        node build.mjs --logs              print Rusty's console from the debug shell
 //
 // Kept in step with web/tools/bundle-plugins.ts (banner) and crates/runtime/src/scan.rs (scanner) in
 // https://github.com/Rusty-Discord/Rusty.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as esbuild from 'esbuild';
 
 const root = import.meta.dirname;
 const pluginsDir = join(root, 'plugins');
 const dist = join(root, 'dist');
-const shell = process.env.RUSTY_SHELL ?? 'http://127.0.0.1:4242';
 
 const PERMISSIONS = ['gateway', 'rewrite', 'discord', 'discord-read', 'discord-write', 'http', 'messages', 'hooks', 'native'];
 const PLATFORMS = /^(mobile|desktop|android|ios|windows|linux|macos)(-(x86|arm|i686|x86_64|armv7|arm64|aarch64))?$/;
@@ -202,24 +198,6 @@ export async function buildAll(names = [], dir = pluginsDir, out = dist) {
 
 async function main() {
   const args = process.argv.slice(2);
-  if (args[0] === '--logs') {
-    const res = await fetch(`${shell}/logs`);
-    console.log(await res.text());
-    return;
-  }
-  if (args[0] === '--reload') {
-    const name = args[1];
-    if (!name) throw new Error('usage: node build.mjs --reload <name>');
-    await buildAll([name]);
-    const res = await fetch(`${shell}/plugins/${encodeURIComponent(name)}`, {
-      method: 'PUT',
-      headers: { 'content-type': 'text/javascript; charset=utf-8' },
-      body: readFileSync(join(dist, `${name}.js`)),
-    });
-    console.log(`reload ${name}: ${res.status} ${await res.text()}`);
-    if (!res.ok) process.exitCode = 1;
-    return;
-  }
   await buildAll(args);
 }
 
