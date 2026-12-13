@@ -1,12 +1,12 @@
 # Rusty plugin template
 
-A starting point for [Rusty](https://github.com/dariussbezy/Rusty) script plugins: TypeScript plugins that run inside Phoenix, Discord's native client, on Android and iOS (and Desktop Phoenix).
+A starting point for [Rusty](https://github.com/Rusty-Discord/Rusty) script plugins: TypeScript plugins that run inside Phoenix, Discord's native client, on Android and iOS (and Desktop Phoenix).
 
 One repository holds any number of plugins, one folder each under `plugins/`. Every push to `main` builds them and publishes a release, so anyone can add your repository in Rusty by typing `you/your-repo`.
 
 ## Use it
 
-1. Press **Use this template** on GitHub (or `gh repo create my-plugins --template dariussbezy/rusty-plugin-template --public --clone`).
+1. Press **Use this template** on GitHub (or `gh repo create my-plugins --template Rusty-Discord/rusty-plugin-template --public --clone`).
 2. Install Node.js 20.11 or newer, then:
 
    ```sh
@@ -31,7 +31,7 @@ build.mjs              bundles with esbuild, writes the `// @` manifest lines, r
 .github/workflows/     CI: check, build, publish the `plugins` release with external.json
 ```
 
-To add a plugin, copy `plugins/hello-rusty` to `plugins/<your-name>` (letters, digits, `-` and `_`) and edit both files. `.tsx` entries work too, with JSX compiled to `phoenix.ui.h` for [React-style pages](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/pages.md#react-style-pages).
+To add a plugin, copy `plugins/hello-rusty` to `plugins/<your-name>` (letters, digits, `-` and `_`) and edit both files. `.tsx` entries work too, with JSX compiled to `phoenix.ui.h` for [React-style pages](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/pages.md#react-style-pages).
 
 ## Fast reload on Android
 
@@ -42,16 +42,16 @@ To add a plugin, copy `plugins/hello-rusty` to `plugins/<your-name>` (letters, d
 ## Publish
 
 - Your own repository: push to `main`. The workflow publishes the `plugins` release with every bundle and `external.json`. Users add `you/your-repo` under **Advanced > Add repository** and install from **Browse**.
-- For everyone: open a pull request adding your plugin folder to [rusty-community-plugins](https://github.com/dariussbezy/rusty-community-plugins).
+- For everyone: open a pull request adding your plugin folder to [rusty-community-plugins](https://github.com/Rusty-Discord/rusty-community-plugins).
 
 Raise `version` in `manifest.ts` with every release: Rusty compares versions to offer updates.
 
 ## Documentation
 
-- [Getting started](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/getting-started.md)
-- [API reference](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/api-reference.md)
-- [Manifest and permissions](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/manifest.md)
-- [Porting from Valenced](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/porting-with-ai.md) and [Step by step for AI models](https://github.com/dariussbezy/Rusty/blob/main/docs/plugins/ai-step-by-step.md)
+- [Getting started](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/getting-started.md)
+- [API reference](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/api-reference.md)
+- [Manifest and permissions](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/manifest.md)
+- [Porting from Valenced](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/porting-with-ai.md) and [Step by step for AI models](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/ai-step-by-step.md)
 
 ## Rules
 

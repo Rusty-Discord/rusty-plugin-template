@@ -8,7 +8,7 @@
 //        node build.mjs --logs              print Rusty's console from the debug shell
 //
 // Kept in step with web/tools/bundle-plugins.ts (banner) and crates/runtime/src/scan.rs (scanner) in
-// https://github.com/dariussbezy/Rusty.
+// https://github.com/Rusty-Discord/Rusty.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
