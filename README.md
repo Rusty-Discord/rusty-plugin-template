@@ -48,8 +48,11 @@ Raise `version` in `manifest.ts` with every release: Rusty compares versions to 
 
 ## Documentation
 
+All of Rusty's docs are at https://rusty-discord.github.io/Rusty/ (also `docs/` in the Rusty repository). For plugins:
+
 - [Getting started](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/getting-started.md)
-- [API reference](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/api-reference.md)
+- [API reference](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/api/README.md), one page per `phoenix` namespace
+- [The template and its build](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/template.md), [lifecycle](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/lifecycle.md), [testing](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/testing.md), [publishing](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/publishing.md), [shared code](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/shared-code.md)
 - [Manifest and permissions](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/manifest.md)
 - [Porting from Valenced](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/porting-with-ai.md), the [Valenced migration reference](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/valenced-migration.md) (every `@valenced/*` module, Design component, Flux event and store, with worked ports) and [Step by step for AI models](https://github.com/Rusty-Discord/Rusty/blob/main/docs/plugins/ai-step-by-step.md)
 
