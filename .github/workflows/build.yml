@@ -1,0 +1,48 @@
+# Type-checks and builds every plugin. On a push to main it also publishes the bundles and
+# external.json as the `plugins` release, so Rusty users can add this repository as `owner/repo`.
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: dist/
+      - name: Publish the plugins release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=plugins
+          if gh release view "$tag" >/dev/null 2>&1; then
+            # Drop assets of plugins that no longer exist, then replace the rest.
+            gh release view "$tag" --json assets -q '.assets[].name' | while read -r asset; do
+              [ -f "dist/$asset" ] || gh release delete-asset "$tag" "$asset" -y
+            done
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" dist/* --title "Plugins" --latest \
+              --notes "Built from main. Add this repository in Rusty: Settings > Rusty > Plugins > Advanced > Add repository > ${{ github.repository }}"
+          fi
