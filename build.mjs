@@ -116,6 +116,7 @@ export function checkManifest(name, manifest) {
   }
   if (manifest.enabled !== undefined && manifest.enabled !== false) errors.push('enabled may only be false');
   if (manifest.warning !== undefined && /[\r\n]/.test(manifest.warning)) errors.push('warning must be one line');
+  if (manifest.type !== undefined && manifest.type !== 'theme') errors.push('type may only be "theme"');
   return errors;
 }
 
@@ -172,6 +173,7 @@ export async function buildOne(dir, name, out) {
     sha256: createHash('sha256').update(bytes).digest('hex'),
     ...(manifest.platform !== undefined ? { platform: manifest.platform } : {}),
     ...(manifest.warning ? { warning: manifest.warning } : {}),
+    ...(manifest.type ? { type: manifest.type } : {}),
   };
 }
 
